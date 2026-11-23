@@ -146,6 +146,16 @@ exports.test_data = {
           '}'
         ]
       }, {
+        comment: 'Issue #2411: astral plane code points are identifier start characters',
+        unchanged: "let 𝒪 = 1;"
+      }, {
+        comment: 'Issue #2411: astral plane code points stay inside an identifier',
+        unchanged: "let x𝒵y = 2;"
+      }, {
+        comment: 'Issue #2411: keyword and punctuator boundaries around astral plane identifiers',
+        input: "if(𝒪)𝒪 = 1;",
+        output: "if (𝒪) 𝒪 = 1;"
+      }, {
         unchanged: [
           "var \\\\u{E4}\\\\u{ca0}\\\\u{0cA0}\\\\u{000000Ca0} = {",
           "    \\\\u{ca0}rgerlich: true",
